@@ -1,0 +1,129 @@
+<section class="spark-products">
+  <div class="spark-products-heading">
+    <h2>{{ section.settings.heading }}</h2>
+    <p>Discover jewellery that makes you shine</p>
+  </div>
+
+  {% if section.settings.collection != blank %}
+
+    <div class="spark-product-grid">
+      {% for product in section.settings.collection.products limit: section.settings.products_to_show %}
+
+        <a href="{{ product.url }}" class="spark-product-card">
+
+          {% if product.featured_image %}
+            <img
+              src="{{ product.featured_image | image_url: width: 600 }}"
+              alt="{{ product.featured_image.alt | escape | default: product.title }}"
+              loading="lazy"
+            >
+          {% endif %}
+
+          <h3>{{ product.title }}</h3>
+
+          <p>{{ product.price | money }}</p>
+
+        </a>
+
+      {% endfor %}
+    </div>
+
+  {% else %}
+    <p>Choose a collection in the section settings.</p>
+  {% endif %}
+</section>
+
+{% stylesheet %}
+  .spark-products {
+    padding: 60px 30px;
+    background-color: var(--spark-cream);
+    text-align: center;
+  }
+
+  .spark-products-heading h2 {
+    color: var(--spark-burgundy);
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+  }
+
+  .spark-products-heading p {
+    margin-bottom: 35px;
+  }
+
+  .spark-product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .spark-product-card {
+    text-decoration: none;
+    color: var(--spark-dark);
+    transition: transform 0.3s ease;
+  }
+
+  .spark-product-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .spark-product-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 4px;
+    margin-bottom: 15px;
+  }
+
+  .spark-product-card h3 {
+    color: var(--spark-burgundy);
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  .spark-product-card p {
+    color: var(--spark-dark);
+  }
+
+  @media (max-width: 750px) {
+    .spark-product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Spark and Shine products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Rubrik",
+      "default": "Discover our collection"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Välj kollektion"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Antal produkter",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Spark and Shine products"
+    }
+  ]
+}
+{% endschema %}
