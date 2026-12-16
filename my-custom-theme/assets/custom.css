@@ -1,0 +1,59 @@
+/* Spark and Shine – Färgtema */
+
+:root {
+  --spark-burgundy: #641E32;
+  --spark-dark-burgundy: #35101C;
+  --spark-gold: #C5A15A;
+  --spark-cream: #F8F3ED;
+  --spark-dark: #302323;
+}
+
+/* Spark and Shine – Grundläggande design */
+
+body {
+  background-color: var(--spark-cream);
+  color: var(--spark-dark);
+  font-family: Georgia, serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--spark-burgundy);
+}
+
+/* Spark and Shine – länkar och knappar */
+
+a {
+  text-decoration-color: var(--spark-gold);
+}
+
+button,
+.button {
+  background-color: var(--spark-burgundy);
+  color: var(--spark-cream);
+  border: 1px solid var(--spark-gold);
+  transition: background-color 0.3s ease;
+}
+
+button:hover,
+.button:hover {
+  background-color: var(--spark-dark-burgundy);
+}
+
+/* Spark and Shine – knappar */
+
+.highlight a {
+  background-color: var(--spark-burgundy) !important;
+  color: var(--spark-cream) !important;
+  border: 1px solid var(--spark-gold) !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.highlight a:hover {
+  background-color: var(--spark-dark-burgundy);
+}
