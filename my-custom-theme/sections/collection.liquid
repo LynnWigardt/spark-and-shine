@@ -35,7 +35,44 @@
 {% stylesheet %}
   .collection-products {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    padding: 40px 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .collection-product {
+    text-align: center;
+  }
+
+  .collection-product__image {
+    width: 100%;
+    height: 250px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  .collection-product__content p:first-child {
+    color: var(--spark-burgundy);
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+  }
+
+  .collection-product__content a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .collection-product__content a:hover {
+    color: var(--spark-gold);
+  }
+
+  @media (max-width: 750px) {
+    .collection-products {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
   }
 {% endstylesheet %}
 

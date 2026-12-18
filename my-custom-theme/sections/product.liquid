@@ -41,6 +41,83 @@
   {% endform %}
 </div>
 
+{% stylesheet %}
+  .product-images {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 40px;
+  }
+
+  .product-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  .product-info {
+    padding: 20px 40px;
+    max-width: 700px;
+  }
+
+  .product-info h1 {
+    color: var(--spark-burgundy);
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+  }
+
+  .product-info p {
+    color: var(--spark-dark);
+    line-height: 1.7;
+  }
+
+  .product-info p:first-of-type {
+    color: var(--spark-burgundy);
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+
+  .product-form {
+    padding: 0 40px 50px;
+    max-width: 700px;
+  }
+
+  .product-form select,
+  .product-form input[type="text"] {
+    padding: 12px;
+    border: 1px solid var(--spark-gold);
+    border-radius: 4px;
+    margin: 10px 0;
+  }
+
+  .product-form input[type="submit"] {
+    background-color: var(--spark-burgundy);
+    color: var(--spark-cream);
+    border: 1px solid var(--spark-gold);
+    padding: 14px 30px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .product-form input[type="submit"]:hover {
+    background-color: var(--spark-dark-burgundy);
+  }
+
+  @media (max-width: 750px) {
+    .product-images {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+
+    .product-info,
+    .product-form {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "t:general.product",
