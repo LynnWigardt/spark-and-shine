@@ -82,3 +82,12 @@ header a:hover {
 header svg {
   color: var(--spark-gold);
 }
+
+/* Tillgänglighet - Tydligare tangentbordsnavigering */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--spark-gold);
+  outline-offset: 4px;
+}
