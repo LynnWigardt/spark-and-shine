@@ -9,24 +9,38 @@
     <div class="spark-product-grid">
       {% for product in section.settings.collection.products limit: section.settings.products_to_show %}
 
-        <a href="{{ product.url }}" class="spark-product-card">
+       <div class="spark-product-card">
 
-          {% if product.featured_image %}
-          <img
-            src="{{ product.featured_image | image_url: width: 600 }}"
-            alt="{{ product.featured_image.alt | default: product.title | escape }}"
-            loading="lazy"
-            width="600"
-            height="600">
-            
-          {% endif %}
+  <a href="{{ product.url }}" class="spark-product-link">
 
-          <h3>{{ product.title }}</h3>
+    {% if product.featured_image %}
+      <img
+        src="{{ product.featured_image | image_url: width: 600 }}"
+        alt="{{ product.featured_image.alt | default: product.title | escape }}"
+        loading="lazy"
+        width="600"
+        height="600">
+    {% endif %}
 
-          <p>{{ product.price | money }}</p>
+    <h3>{{ product.title }}</h3>
 
-        </a>
+    <p>{{ product.price | money }}</p>
 
+  </a>
+
+  <button
+    type="button"
+    class="wishlist-button"
+    data-product-id="{{ product.id }}"
+    data-product-title="{{ product.title | escape }}"
+    data-product-url="{{ product.url }}"
+    data-product-image="{{ product.featured_image | image_url: width: 600 }}"
+    aria-label="Lägg till {{ product.title | escape }} i önskelistan"
+    aria-pressed="false">
+    ♡
+  </button>
+
+</div>
       {% endfor %}
     </div>
 
@@ -101,6 +115,66 @@
   height: 180px !important;
 }
 }
+
+.spark-product-card {
+  position: relative;
+}
+
+.spark-product-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.wishlist-button {
+  display: block;
+  margin: 8px auto 0;
+  padding: 0;
+  appearance: none;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0;
+  color: var(--spark-burgundy);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.wishlist-button:hover {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #e00035;
+  transform: scale(1.15);
+  box-shadow: none !important;
+}
+
+.spark-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.spark-product-link {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.spark-product-card h3 {
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spark-product-card p {
+  min-height: 1.5em;
+}
+
 {% endstylesheet %}
 
 {% schema %}
