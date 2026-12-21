@@ -1,0 +1,68 @@
+<section class="wishlist-page">
+  <div class="wishlist-heading">
+    <h1>My Wishlist</h1>
+    <p>Your favourite pieces, all in one place.</p>
+  </div>
+
+  <div id="wishlist-products" class="wishlist-grid">
+    <!-- Produkterna läggs till med JavaScript -->
+  </div>
+
+  <p id="wishlist-empty" class="wishlist-empty" hidden>
+    Din önskelista är tom. Men hitta dina favoritsmycken och spara dem här!
+  </p>
+</section>
+
+{% stylesheet %}
+  .wishlist-page {
+    padding: 60px 30px;
+    background-color: var(--spark-cream);
+    min-height: 60vh;
+    text-align: center;
+  }
+
+  .wishlist-heading h1 {
+    color: var(--spark-burgundy);
+    font-family: Georgia, serif;
+    font-size: 2.5rem;
+    margin-bottom: 12px;
+  }
+
+  .wishlist-heading p {
+    color: var(--spark-dark);
+    margin-bottom: 40px;
+  }
+
+  .wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .wishlist-empty {
+    color: var(--spark-burgundy);
+    font-size: 1.2rem;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 750px) {
+    .wishlist-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Wishlist",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Wishlist"
+    }
+  ]
+}
+{% endschema %}
