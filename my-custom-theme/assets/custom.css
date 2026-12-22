@@ -60,7 +60,7 @@ button:hover,
 
 /* Spark and Shine – navigeringsmeny */
 
-header {
+.spark-header {
   background-color: var(--spark-dark-burgundy);
   color: var(--spark-cream);
   min-height: 3.5rem;
@@ -68,18 +68,18 @@ header {
   border-bottom: 1px solid var(--spark-gold);
 }
 
-header a {
+.spark-header a {
   color: var(--spark-cream) !important;
   font-family: Georgia, serif;
   font-size: 15px;
   letter-spacing: 1px;
 }
 
-header a:hover {
+.spark-header a:hover {
   color: var(--spark-gold) !important;
 }
 
-header svg {
+.spark-header svg {
   color: var(--spark-gold);
 }
 
