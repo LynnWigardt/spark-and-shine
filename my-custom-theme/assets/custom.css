@@ -58,29 +58,47 @@ button:hover,
   background-color: var(--spark-dark-burgundy);
 }
 
-/* Spark and Shine – navigeringsmeny */
+/* Spark and Shine – Desktop header */
 
 .spark-header {
   background-color: var(--spark-dark-burgundy);
   color: var(--spark-cream);
-  min-height: 3.5rem;
-  padding: 0 40px;
+  min-height: 5rem;
+  padding: 0 50px;
   border-bottom: 1px solid var(--spark-gold);
 }
 
-.spark-header a {
-  color: var(--spark-cream) !important;
-  font-family: Georgia, serif;
-  font-size: 15px;
+.spark-header .header__title {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.spark-header .header__title a {
+  color: var(--spark-gold) !important;
+  font-size: 25px;
   letter-spacing: 1px;
 }
 
-.spark-header a:hover {
+.spark-header .header__menu {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.spark-header .header__menu a {
+  color: var(--spark-cream) !important;
+  font-size: 15px;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.spark-header .header__menu a:hover {
   color: var(--spark-gold) !important;
 }
 
-.spark-header svg {
+.spark-header .header__icons svg {
   color: var(--spark-gold);
+  width: 2rem;
 }
 
 /* Tillgänglighet - Tydligare tangentbordsnavigering */
@@ -90,4 +108,71 @@ input:focus-visible,
 select:focus-visible {
   outline: 2px solid var(--spark-gold);
   outline-offset: 4px;
+}
+
+/* Spark and Shine – Mobilmeny */
+
+.spark-header .mobile-menu-button {
+  background-color: transparent;
+  color: var(--spark-gold);
+  border: none;
+  font-size: 25px;
+}
+
+.spark-header .header__menu {
+  background-color: var(--spark-dark-burgundy);
+}
+
+.spark-header .header__menu a {
+  color: var(--spark-cream) !important;
+  font-size: 16px;
+  padding: 8px 0;
+}
+
+.spark-header .header__menu a:hover {
+  color: var(--spark-gold) !important;
+}
+
+/* Spark and Shine – Header bakgrund */
+header.spark-header {
+  background-color: #35101C !important;
+  border-bottom: 1px solid #C5A15A;
+}
+
+/* Header – full bredd */
+.spark-header {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.spark-header {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.shopify-section-group-header-group {
+  width: 100%;
+  max-width: none;
+}
+
+.spark-banner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.spark-banner-image {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+.spark-header .header__menu {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }

@@ -1,7 +1,4 @@
-<header class="spark-header">
-  <h2 class="header__title">
-    {{ shop.name | link_to: routes.root_url }}
-  </h2>
+<header class="spark-header full-width">
 
   <button
     class="mobile-menu-button"
@@ -14,9 +11,11 @@
   </button>
 
   <nav class="header__menu" id="spark-navigation">
-    {% for link in section.settings.menu.links %}
-      {{ link.title | link_to: link.url }}
-    {% endfor %}
+    {% assign main_menu = linklists['main-menu'] %}
+
+{% for link in main_menu.links %}
+  {{ link.title | link_to: link.url }}
+{% endfor %}
   </nav>
 
   <div class="header__icons">
@@ -61,6 +60,15 @@
     display: none;
   }
 
+  @media (min-width: 751px) {
+  .spark-header .header__menu {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    justify-content: center;
+  }
+}
+
   @media (max-width: 750px) {
     .spark-header {
       padding: 10px 15px;
@@ -82,14 +90,16 @@
       order: 3;
     }
 
-    .spark-header .header__menu {
-      display: none;
-      flex-direction: column;
-      width: 100%;
-      order: 4;
-      padding: 15px 0;
-      gap: 15px;
-    }
+.spark-header .header__menu {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  order: 4;
+  padding: 15px 0;
+  gap: 15px;
+}
 
     .spark-header .header__menu.is-open {
       display: flex;
